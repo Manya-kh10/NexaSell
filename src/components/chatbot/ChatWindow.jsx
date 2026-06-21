@@ -23,7 +23,6 @@ const renderFormattedContent = (text, isBot = true) => {
   const lines = text.split('\n');
   const elements = [];
   let listItems = [];
-  let inList = false;
 
   const flushList = (keyPrefix) => {
     if (listItems.length > 0) {
@@ -33,7 +32,6 @@ const renderFormattedContent = (text, isBot = true) => {
         </ul>
       );
       listItems = [];
-      inList = false;
     }
   };
 
@@ -52,7 +50,6 @@ const renderFormattedContent = (text, isBot = true) => {
 
     const bulletMatch = line.match(/^(\s*)(•|\*|-)\s+(.*)$/);
     if (bulletMatch) {
-      inList = true;
       const content = bulletMatch[3];
       listItems.push(
         <li key={`li-${lineIndex}`} className="flex items-start gap-2 text-left mb-1.5 leading-relaxed text-[#E0EAED]">
