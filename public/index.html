@@ -1,43 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0b1517" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="NexaSell AI - Sales Automation platform built for high-growth B2B teams."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#17343f",
+                        "on-secondary-container": "#9cbac8",
+                        "on-primary-container": "#b2d0e6",
+                        "tertiary-fixed-dim": "#c3c7c7",
+                        "inverse-surface": "#dae4e7",
+                        "on-surface-variant": "#c2c7cc",
+                        "on-background": "#dae4e7",
+                        "on-secondary-fixed-variant": "#2e4b57",
+                        "inverse-on-surface": "#293234",
+                        "tertiary-container": "#525757",
+                        "surface-container-high": "#222b2e",
+                        "on-surface": "#dae4e7",
+                        "tertiary-fixed": "#dfe3e3",
+                        "on-primary": "#153444",
+                        "on-secondary-fixed": "#001f29",
+                        "primary-fixed-dim": "#accbe0",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2d3639",
+                        "on-primary-fixed": "#001e2d",
+                        "surface": "#0b1517",
+                        "primary-fixed": "#c8e7fc",
+                        "secondary-fixed": "#c9e7f6",
+                        "surface-container-lowest": "#071012",
+                        "tertiary": "#c3c7c7",
+                        "outline-variant": "#42474c",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#434848",
+                        "surface-variant": "#2d3639",
+                        "surface-tint": "#accbe0",
+                        "on-primary-fixed-variant": "#2d4a5c",
+                        "primary-container": "#3d5a6c",
+                        "surface-dim": "#0b1517",
+                        "surface-bright": "#313b3d",
+                        "surface-container": "#182123",
+                        "on-tertiary": "#2c3131",
+                        "secondary": "#adcbda",
+                        "outline": "#8c9196",
+                        "on-tertiary-fixed": "#181c1d",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#c8cdcc",
+                        "primary": "#accbe0",
+                        "surface-container-low": "#141d1f",
+                        "secondary-fixed-dim": "#adcbda",
+                        "inverse-primary": "#456274",
+                        "background": "#0b1517",
+                        "secondary-container": "#2e4b57"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "margin-desktop": "48px",
+                        "sm": "8px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <title>NexaSell AI - Sales Automation</title>
   </head>
-  <body>
+  <body class="selection:bg-primary/30">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>
