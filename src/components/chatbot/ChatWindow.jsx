@@ -84,7 +84,6 @@ const MENU_OPTIONS = [
   { id: 'industries', label: 'Which industries do you serve?' },
   { id: 'recommend', label: 'Find the right solution for my business' },
   { id: 'demo', label: 'Book a Demo' },
-  { id: 'agent', label: 'Chat with the Agent' },
 ];
 
 const TOPIC_RESPONSES = {
@@ -587,6 +586,10 @@ const ChatWindow = ({ onClose, initialTrigger }) => {
     const userMessage = text || input;
     if (!userMessage.trim()) return;
 
+    if (phase !== 'chat') {
+      setPhase('chat');
+    }
+
     const updatedMessages = [...messages, { role: 'user', content: userMessage }];
     setMessages(updatedMessages);
     setInput('');
@@ -711,25 +714,23 @@ const ChatWindow = ({ onClose, initialTrigger }) => {
         <div ref={bottomRef} />
       </div>
 
-      {/* Input Field - ONLY in Chat Phase */}
-      {phase === 'chat' && (
-        <div className="p-3 border-t border-[#3d5a6c]/20 flex gap-2 shrink-0 bg-[#0b1517]/60 backdrop-blur-md">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask me anything..."
-            className="flex-1 bg-[#071012] border border-[#e0eaed]/15 rounded-full px-4 py-2.5 text-white text-base md:text-sm outline-none focus:border-primary/50 transition-colors"
-          />
-          <button
-            onClick={() => handleSend()}
-            className="bg-gradient-to-br from-[#3D5A6C] to-[#8DAAB8] rounded-full w-10 h-10 cursor-pointer flex items-center justify-center text-white shadow-md hover:scale-105 active:scale-95 transition-transform duration-200 shrink-0"
-            aria-label="Send message"
-          >
-            <span className="material-symbols-outlined text-[20px] text-white select-none">send</span>
-          </button>
-        </div>
-      )}
+      {/* Input Field - ALWAYS visible */}
+      <div className="p-3 border-t border-[#3d5a6c]/20 flex gap-2 shrink-0 bg-[#0b1517]/60 backdrop-blur-md">
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+          placeholder="Ask me anything..."
+          className="flex-1 bg-[#071012] border border-[#e0eaed]/15 rounded-full px-4 py-2.5 text-white text-base md:text-sm outline-none focus:border-primary/50 transition-colors"
+        />
+        <button
+          onClick={() => handleSend()}
+          className="bg-gradient-to-br from-[#3D5A6C] to-[#8DAAB8] rounded-full w-10 h-10 cursor-pointer flex items-center justify-center text-white shadow-md hover:scale-105 active:scale-95 transition-transform duration-200 shrink-0"
+          aria-label="Send message"
+        >
+          <span className="material-symbols-outlined text-[20px] text-white select-none">send</span>
+        </button>
+      </div>
     </div>
   );
 };
