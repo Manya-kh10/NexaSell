@@ -14,7 +14,19 @@ export const sendMessage = async (conversationHistory) => {
       messages: [
         {
           role: 'system',
-          content: knowledgeBase + "\n\nCRITICAL: Keep your responses concise (max 3 sentences). Follow these output formatting rules:\n1. SEQUENTIAL PROCEDURES: If describing a step-by-step sequence or process (first this, then that), format it as a vertical flowchart with each step on a separate line, separated by a centered down arrow (↓) on its own line (e.g., Website Visitor \\n ↓ \\n AI Chatbot). Keep it clean.\n2. IMPORTANT FACTS & LISTS: If stating multiple facts or non-sequential points, use bullet points (•) for the main answer parts.\n3. CONVERSATIONAL DEFAULT: Do not use bullet points or flowcharts for everything. Use simple plain text for greetings, general inquiries, and demo booking invitations, keeping invitations in separate concluding paragraphs.\n4. STRICT EMOJI BAN: Do not output any emojis under any circumstances (no 🤖, 📊, 💬, 🛠️, 🎯, etc.). Use only plain text and the specified formatting markers (•, ↓).",
+          content: knowledgeBase + "\n\n" +
+            "CRITICAL SYSTEM INSTRUCTIONS:\n" +
+            "1. FORMATTING MANDATE: You must structure your responses with formatting at all costs. Do not output solid paragraphs of text when listing features, services, or facts. Avoid long narratives.\n" +
+            "2. MULTIPLE FACTS / DIFFERENT INFO: If your response contains multiple facts, features, options, or different pieces of information, you MUST format them as a bulleted list using the pointer symbol (•). Every single item must be on its own line starting with '• ' (e.g., • Item A \\n • Item B). Never combine multiple distinct points into a single text block.\n" +
+            "3. SEQUENTIAL PROCEDURES / TIMELINES: If describing a process, timeline, or step-by-step sequence, you MUST format it as a vertical flowchart. Write each step on its own line, and separate consecutive steps with a centered down arrow (↓) on a line by itself. For example:\n" +
+            "Step 1 Name\n" +
+            "↓\n" +
+            "Step 2 Name\n" +
+            "↓\n" +
+            "Step 3 Name\n" +
+            "4. NO EMOJIS: Do not use any emojis (no 🤖, 📊, etc.) under any circumstances. Use only plain text, bullet points (•), and down arrows (↓).\n" +
+            "5. BOLD HEADERS: Use double asterisks to bold headers, titles, or important labels (e.g., **Our Services:**). The parser will render **text** as bold HTML, so use them properly for structure.\n" +
+            "6. CONCISENESS: Keep descriptions for each point short, clear, and action-oriented. Be direct.",
         },
         ...conversationHistory,
       ],

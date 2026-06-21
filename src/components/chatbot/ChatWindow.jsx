@@ -2,15 +2,80 @@ import React, { useState, useRef, useEffect } from 'react';
 import ChatMessage from './ChatMessage';
 import { sendMessage } from './chatAPI';
 
-const formatMarkdownText = (text) => {
+const parseBoldText = (text, keyPrefix) => {
   if (!text) return '';
   const parts = text.split(/\*\*([^*]+)\*\*/g);
   return parts.map((part, index) => {
     if (index % 2 === 1) {
-      return <strong key={index} className="font-bold text-white">{part}</strong>;
+      return <strong key={`${keyPrefix}-bold-${index}`} className="font-bold text-white">{part}</strong>;
     }
     return part;
   });
+};
+
+const renderFormattedContent = (text, isBot = true) => {
+  if (!text) return '';
+
+  if (!isBot) {
+    return parseBoldText(text, 'user');
+  }
+
+  const lines = text.split('\n');
+  const elements = [];
+  let listItems = [];
+  let inList = false;
+
+  const flushList = (keyPrefix) => {
+    if (listItems.length > 0) {
+      elements.push(
+        <ul key={`list-${keyPrefix}`} className="list-none my-2 pl-0 space-y-2">
+          {listItems}
+        </ul>
+      );
+      listItems = [];
+      inList = false;
+    }
+  };
+
+  lines.forEach((line, lineIndex) => {
+    const trimmed = line.trim();
+
+    if (trimmed === '↓') {
+      flushList(lineIndex);
+      elements.push(
+        <div key={`arrow-${lineIndex}`} className="flex justify-center my-2.5 text-[#8DAAB8] animate-bounce-slow">
+          <span className="material-symbols-outlined text-[20px] font-bold">arrow_downward</span>
+        </div>
+      );
+      return;
+    }
+
+    const bulletMatch = line.match(/^(\s*)(•|\*|-)\s+(.*)$/);
+    if (bulletMatch) {
+      inList = true;
+      const content = bulletMatch[3];
+      listItems.push(
+        <li key={`li-${lineIndex}`} className="flex items-start gap-2 text-left mb-1.5 leading-relaxed text-[#E0EAED]">
+          <span className="text-[#8DAAB8] text-[12px] mt-1 shrink-0 select-none">✦</span>
+          <span className="flex-1 text-[13.5px]">{parseBoldText(content, lineIndex)}</span>
+        </li>
+      );
+    } else {
+      flushList(lineIndex);
+      if (trimmed === '') {
+        elements.push(<div key={`empty-${lineIndex}`} className="h-1.5" />);
+      } else {
+        elements.push(
+          <div key={`p-${lineIndex}`} className="mb-2 leading-relaxed text-[#E0EAED] text-[13.5px]">
+            {parseBoldText(line, lineIndex)}
+          </div>
+        );
+      }
+    }
+  });
+
+  flushList(lines.length);
+  return elements;
 };
 
 const MENU_OPTIONS = [
@@ -25,32 +90,21 @@ const MENU_OPTIONS = [
 const TOPIC_RESPONSES = {
   services: `**Our Services:**
 
-**AI Chatbot Integration**
-Intelligent chatbots trained on your business, available 24/7 to capture and convert leads.
-
-**WhatsApp Automation**
-Automated lead nurturing and instant replies via WhatsApp Business.
-
-**Lead Qualification**
-AI screening and scoring of every lead based on budget, intent, and timeline.
-
-**Appointment Booking**
-Automated calendar scheduling directly inside the chat — zero manual effort.
-
-**Automated Follow-Ups**
-AI-driven follow-up sequences so no lead ever goes cold.
-
-**ROI Estimator**
-See exactly how much additional revenue automation can generate for your business.`,
+• **AI Chatbot Integration**: Intelligent chatbots trained on your business, available 24/7 to capture and convert leads.
+• **WhatsApp Automation**: Automated lead nurturing and instant replies via WhatsApp Business.
+• **Lead Qualification**: AI screening and scoring of every lead based on budget, intent, and timeline.
+• **Appointment Booking**: Automated calendar scheduling directly inside the chat — zero manual effort.
+• **Automated Follow-Ups**: AI-driven follow-up sequences so no lead ever goes cold.
+• **ROI Estimator**: See exactly how much additional revenue automation can generate for your business.`,
 
   industries: `**Industries We Serve:**
 
-Real Estate
-EdTech & Coaching
-Healthcare & Clinics
-E-commerce
-Financial Services
-SaaS & Tech Startups
+• Real Estate
+• EdTech & Coaching
+• Healthcare & Clinics
+• E-commerce
+• Financial Services
+• SaaS & Tech Startups
 
 We work with any business that has a sales team and depends on lead conversion.`,
 };
@@ -620,8 +674,8 @@ const ChatWindow = ({ onClose, initialTrigger }) => {
             
             {selectedTopic && TOPIC_RESPONSES[selectedTopic] && (
               <>
-                <div className="bg-[#182123] border border-[#e0eaed]/10 rounded-xl p-4 text-[#E0EAED] text-sm leading-relaxed mb-3 whitespace-pre-wrap">
-                  {formatMarkdownText(TOPIC_RESPONSES[selectedTopic])}
+                <div className="bg-[#182123] border border-[#e0eaed]/10 rounded-xl p-4 text-[#E0EAED] text-sm leading-relaxed mb-3 whitespace-normal">
+                  {renderFormattedContent(TOPIC_RESPONSES[selectedTopic])}
                 </div>
                 <button
                   onClick={handleChatWithAgent}
