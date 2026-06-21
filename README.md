@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# NexaSell AI — Sales Automation Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+NexaSell AI is a premium Sales Automation landing page and conversational capture engine designed for high-growth B2B teams. It serves as an active lead generation platform, helping businesses reduce lead response times from hours to seconds and convert website traffic into qualified sales opportunities 24/7.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## What This Website Does
 
-### `npm start`
+The platform showcases NexaSell's suite of automation services in a single-page brand experience:
+* **Feature Showcases**: Clear breakdowns of lead qualification workflows, WhatsApp campaigns, follow-up scheduling, and calendar bookings.
+* **Interactive Spacing**: Highly responsive grids and staggered visual compositions styled with premium custom theme tokens (using Tailwind CDN).
+* **Responsive Visuals**: A mockup of the live chatbot interface with floating status cards showing real-time intent scores and response speeds, optimized to prevent layout shift or overflow on mobile screens.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Chatbot Functionality
 
-### `npm test`
+The floating widget at the bottom right is a persistent, context-aware **AI Sales Consultant** designed to capture, qualify, and convert leads through structured interaction phases:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Interactive Services Explorer
+Visitors can click to instantly view detailed descriptions of available integrations, WhatsApp broadcasts, and appointment booking modules without leaving the page context.
 
-### `npm run build`
+### 2. Live ROI Estimator
+An in-chat calculator that lets users input their monthly lead volumes, current conversion rates, and average deal sizes. It outputs:
+* Current monthly revenue estimates.
+* Projected monthly revenue (modeled with a +25% conversion lift).
+* Estimated monthly and annualized net growth.
+* A direct action path to discuss these numbers with a sales specialist.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Solution Finder Quiz
+A conversational quiz that asks visitors three key questions:
+* What industry they operate in (e.g. Real Estate, SaaS, EdTech, Healthcare).
+* Monthly lead volumes.
+* Primary sales challenges (e.g. manual follow-ups, slow response times, cold leads).
+It generates a tailored automation stack recommendation with a detailed business explanation.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 4. Demo Booking Form
+A clean, input-validated registration form that captures names, emails, business types, and WhatsApp contact details. On submission, it triggers request alerts and guides the visitor back to the conversational assistant.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 5. Multi-Device Compatibility
+* **Fluid Layouts**: The chat window matches desktop dimensions (`370px` width) but automatically scales to full-width or custom-height drawers on mobile devices to prevent off-screen clipping.
+* **Zoom Bug Protection**: Form fields use `16px` base fonts on mobile to prevent browser keyboards from triggering viewport-breaking auto-zooms.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Local Development
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+To run the React application locally:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Clone the repository and navigate to the directory:
+   ```bash
+   cd NexaSell
+   ```
+2. Install npm dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the local development server:
+   ```bash
+   npm start
+   ```
+   Open [http://localhost:3000](http://localhost:3000) to view the application in the browser.
